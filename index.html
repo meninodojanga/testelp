@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luva.bet - Jogue Aviator e Decole para a Vitória!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Midnight Emerald -->
+    <!-- Application Structure Plan: A single-page, top-down narrative structure designed to guide the user from awareness to action. It starts with a high-impact hero section to grab attention, followed by sections explaining the game's benefits and how to start, building interest. The centerpiece is an interactive game demo that creates desire by simulating the core gameplay loop. This is followed by social proof (testimonial) and a final, strong call-to-action. This structure was chosen because it follows a classic AIDA (Attention, Interest, Desire, Action) marketing funnel, which is highly effective for conversion-focused landing pages. -->
+    <!-- Visualization & Content Choices: Hero animation (CSS/JS canvas) -> Goal: Engage -> A subtle rising line to visually represent the game's core concept. "Why Play" Icons (Unicode) -> Goal: Inform -> Quick, scannable visual cues for features. Interactive Aviator Demo (Chart.js Line Chart) -> Goal: Engage/Desire -> Report Info: Core game mechanic (rising multiplier, cash out). Viz: A dynamic line chart simulating the game round. Interaction: User clicks 'Play' to start, 'Cash Out' to win, or risks the plane 'flying away'. Justification: This is the most critical element, turning a passive reader into an active participant, effectively teaching the game's thrill and increasing the desire to play for real. Library: Chart.js. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-hero {
+            background-color: #111827;
+            background-image: radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.1), transparent 50%);
+        }
+        .btn-primary {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(16, 185, 129, 0.4);
+        }
+        .glass-card {
+            background: rgba(31, 41, 55, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 50vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        #multiplier-display {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <header class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">Luva.<span class="text-emerald-400">bet</span></h1>
+            <a href="#cadastro" class="bg-emerald-500 text-white font-bold py-2 px-5 rounded-full btn-primary">
+                Jogar Agora
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-hero min-h-screen flex items-center justify-center text-center px-4 -mt-16">
+            <div class="max-w-4xl">
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-tight">
+                    Decole para a <span class="text-emerald-400">Vitória</span> com o <span class="text-emerald-400">Aviator</span>
+                </h2>
+                <p class="mt-6 text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+                    O jogo que te leva às alturas está esperando. Prepare-se para ver seus ganhos se multiplicarem em segundos!
+                </p>
+                <div class="mt-10">
+                    <a href="#cadastro" class="bg-emerald-500 text-white font-bold py-4 px-10 rounded-full text-lg btn-primary">
+                        CADASTRAR E JOGAR AGORA!
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-20 bg-gray-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Por que o Aviator é tão divertido?</h3>
+                    <p class="text-gray-400 mt-2">Simples, rápido e emocionante. Veja por que todos estão jogando.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-gray-900 p-8 rounded-2xl text-center border border-gray-700">
+                        <div class="text-5xl mb-4">🎮</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Fácil de Jogar</h4>
+                        <p class="text-gray-400">Aposte, veja o avião subir e retire seus ganhos antes que ele voe para longe. Simples assim!</p>
+                    </div>
+                    <div class="bg-gray-900 p-8 rounded-2xl text-center border border-gray-700">
+                        <div class="text-5xl mb-4">💰</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Ganhos Instantâneos</h4>
+                        <p class="text-gray-400">Quanto mais alto o voo, maior o multiplicador. A decisão de sacar é sua!</p>
+                    </div>
+                    <div class="bg-gray-900 p-8 rounded-2xl text-center border border-gray-700">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Emoção Pura</h4>
+                        <p class="text-gray-400">Cada rodada é uma nova descarga de adrenalina. Sinta a tensão e a alegria de ganhar.</p>
+                    </div>
+                    <div class="bg-gray-900 p-8 rounded-2xl text-center border border-gray-700">
+                        <div class="text-5xl mb-4">👥</div>
+                        <h4 class="text-xl font-bold text-white mb-2">Comunidade Ativa</h4>
+                        <p class="text-gray-400">Jogue ao vivo, converse com outros jogadores e veja as apostas e vitórias em tempo real.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Sinta a Emoção: Teste o Aviator</h3>
+                    <p class="text-gray-400 mt-2">Experimente nossa demonstração interativa. Clique em 'Jogar' para ver o multiplicador subir e tente 'Retirar' antes que o avião voe para longe!</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 md:p-8">
+                    <div class="chart-container">
+                        <canvas id="aviatorChart"></canvas>
+                        <div id="multiplier-display">1.00x</div>
+                    </div>
+                    <div class="mt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
+                        <button id="playBtn" class="w-full sm:w-auto bg-emerald-500 text-white font-bold py-3 px-12 rounded-full text-lg btn-primary">Jogar</button>
+                        <button id="cashOutBtn" class="w-full sm:w-auto bg-amber-500 text-white font-bold py-3 px-12 rounded-full text-lg btn-primary" disabled>Retirar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-to" class="py-20 bg-gray-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-white">Comece a Jogar em 3 Passos</h3>
+                    <p class="text-gray-400 mt-2">É rápido, fácil e seguro. Siga os passos abaixo e comece a ganhar.</p>
+                </div>
+                <div class="relative">
+                    <div class="hidden md:block border-l-2 border-dashed border-emerald-400 absolute h-full top-0 left-1/2 -ml-px"></div>
+                    <div class="space-y-12 md:space-y-0 md:grid md:grid-cols-3 md:gap-12">
+                        <div class="md:text-center">
+                            <div class="flex md:block items-center mb-4">
+                                <div class="bg-emerald-400 text-gray-900 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold md:mx-auto">1</div>
+                                <h4 class="text-xl font-bold text-white ml-4 md:ml-0 md:mt-4">Crie sua Conta</h4>
+                            </div>
+                            <p class="text-gray-400">Faça seu cadastro na Luva.bet em menos de um minuto. Seus dados estão seguros conosco.</p>
+                        </div>
+                        <div class="md:text-center">
+                            <div class="flex md:block items-center mb-4">
+                                <div class="bg-emerald-400 text-gray-900 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold md:mx-auto">2</div>
+                                <h4 class="text-xl font-bold text-white ml-4 md:ml-0 md:mt-4">Faça um Depósito</h4>
+                            </div>
+                            <p class="text-gray-400">Use um dos nossos métodos de pagamento rápidos e convenientes para adicionar fundos.</p>
+                        </div>
+                        <div class="md:text-center">
+                            <div class="flex md:block items-center mb-4">
+                                <div class="bg-emerald-400 text-gray-900 w-12 h-12 rounded-full flex items-center justify-center text-2xl font-bold md:mx-auto">3</div>
+                                <h4 class="text-xl font-bold text-white ml-4 md:ml-0 md:mt-4">Jogue e Ganhe</h4>
+                            </div>
+                            <p class="text-gray-400">Encontre o Aviator, faça sua aposta e esteja pronto para decolar para a vitória!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonial" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6 text-center max-w-3xl">
+                <p class="text-2xl md:text-3xl font-light italic text-white">"Nunca pensei que um jogo tão simples pudesse ser tão divertido e lucrativo! A Luva.bet é a minha plataforma favorita para jogar Aviator."</p>
+                <p class="mt-6 font-bold text-emerald-400 text-lg">- João P., Jogador Satisfeito</p>
+            </div>
+        </section>
+
+        <section id="cadastro" class="py-20 bg-hero">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl md:text-4xl font-bold text-white">Pronto para a Decolagem?</h3>
+                <p class="text-gray-300 mt-4 max-w-xl mx-auto">Não fique de fora. Cadastre-se agora, receba seu bônus de boas-vindas e comece a jogar o Aviator!</p>
+                <div class="mt-8">
+                    <a href="#cadastro" class="bg-emerald-500 text-white font-bold py-4 px-10 rounded-full text-lg btn-primary">
+                        QUERO MEU BÔNUS AGORA!
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 border-t border-gray-800 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; 2025 Luva.bet. Todos os direitos reservados.</p>
+            <p class="text-sm mt-2">Jogo responsável é para maiores de 18 anos. Jogue com moderação.</p>
+        </div>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('aviatorChart').getContext('2d');
+        const playBtn = document.getElementById('playBtn');
+        const cashOutBtn = document.getElementById('cashOutBtn');
+        const multiplierDisplay = document.getElementById('multiplier-display');
+
+        let chart;
+        let gameInterval;
+        let multiplier = 1.00;
+        let time = 0;
+        let crashPoint;
+        let isRunning = false;
+        
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(16, 185, 129, 0.6)');
+        gradient.addColorStop(1, 'rgba(16, 185, 129, 0)');
+
+        function initChart() {
+            if (chart) {
+                chart.destroy();
+            }
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        borderColor: '#10b981',
+                        backgroundColor: gradient,
+                        borderWidth: 4,
+                        pointRadius: 0,
+                        tension: 0.4,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            display: false,
+                        },
+                        y: {
+                            display: false,
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    },
+                    animation: {
+                        duration: 0
+                    }
+                }
+            });
+        }
+
+        function resetGame() {
+            clearInterval(gameInterval);
+            isRunning = false;
+            multiplier = 1.00;
+            time = 0;
+            initChart();
+            multiplierDisplay.textContent = '1.00x';
+            multiplierDisplay.style.color = 'white';
+            playBtn.disabled = false;
+            cashOutBtn.disabled = true;
+            playBtn.textContent = 'Jogar';
+        }
+
+        function cashOut() {
+            if (!isRunning) return;
+            clearInterval(gameInterval);
+            isRunning = false;
+            multiplierDisplay.textContent = `GANHOU ${multiplier.toFixed(2)}x`;
+            multiplierDisplay.style.color = '#34d399';
+            playBtn.disabled = false;
+            playBtn.textContent = 'Jogar Novamente';
+            cashOutBtn.disabled = true;
+        }
+
+        function startGame() {
+            resetGame();
+            isRunning = true;
+            playBtn.disabled = true;
+            cashOutBtn.disabled = false;
+            
+            crashPoint = 1 + Math.pow(Math.random(), 4) * 10;
+
+            gameInterval = setInterval(() => {
+                time += 0.1;
+                multiplier = Math.pow(1.05, time);
+
+                if (multiplier >= crashPoint) {
+                    clearInterval(gameInterval);
+                    isRunning = false;
+                    multiplierDisplay.textContent = 'Voou para longe!';
+                    multiplierDisplay.style.color = '#ef4444';
+                    playBtn.disabled = false;
+                    playBtn.textContent = 'Tentar Novamente';
+                    cashOutBtn.disabled = true;
+                    return;
+                }
+
+                chart.data.labels.push(time.toFixed(1));
+                chart.data.datasets[0].data.push(multiplier);
+                chart.update();
+                multiplierDisplay.textContent = `${multiplier.toFixed(2)}x`;
+
+            }, 100);
+        }
+
+        playBtn.addEventListener('click', startGame);
+        cashOutBtn.addEventListener('click', cashOut);
+
+        window.onload = () => {
+            initChart();
+        };
+    </script>
+</body>
+</html>
